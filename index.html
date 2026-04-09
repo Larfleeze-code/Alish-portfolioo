@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of a Full-Stack Developer (Laravel + React) based in Nepal. Showcasing projects, skills, and contact information.">
+<title>Alish Siwakoti | Full-Stack Developer</title>
+<style>
+:root{
+--accent-color:#1abc9c; --text-color:#333; --bg-color:#fff; --section-bg:#f9f9f9;
+--font-heading:'Poppins',sans-serif; --font-body:'Roboto',sans-serif;
+}
+body.dark{
+--text-color:#ddd; --bg-color:#121212; --section-bg:#1e1e1e;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font-body);color:var(--text-color);background-color:var(--bg-color);line-height:1.6;scroll-behavior:smooth;transition:background-color 0.4s,color 0.4s;}
+.container{width:90%;max-width:1200px;margin:0 auto;}
+.header{background-color:var(--bg-color);position:sticky;top:0;z-index:1000;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;padding:1rem;transition:background 0.3s;}
+.nav-links{list-style:none;display:flex;gap:1.5rem;}
+.nav-links a{text-decoration:none;color:var(--text-color);transition:color 0.3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent-color);}
+.nav-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;}
+.dark-toggle{background:var(--accent-color);color:#fff;padding:0.4rem 0.8rem;border-radius:5px;border:none;cursor:pointer;transition:background 0.3s;}
+.dark-toggle:hover{background:#16a085;}
+.logo img{height:80px;width:auto;transition:transform 0.3s;margin-right:1rem;}
+.logo img:hover{transform:scale(1.05);}
+
+/* Hero */
+.hero{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#1abc9c,#16a085,#2ecc71);background-size:400% 400%;animation:gradientBG 15s ease infinite;}
+@keyframes gradientBG{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.hero h1{font-family:var(--font-heading);font-size:2.5rem;margin-bottom:1rem;display:flex;justify-content:center;align-items:center;gap:0.5rem;}
+.hero p{margin-bottom:1rem;font-size:1.2rem;}
+#typed-text{color:#fff;font-weight:bold;}
+.btn-primary{background-color:#fff;color:var(--accent-color);padding:0.75rem 1.5rem;text-decoration:none;border-radius:5px;transition:background 0.3s;cursor:pointer;border:none;}
+.btn-primary:hover{background:#16a085;color:#fff;}
+
+/* Sections */
+section{padding:4rem 0;background-color:var(--section-bg);transition:background-color 0.4s, transform 0.6s, opacity 0.6s; opacity:0; transform:translateY(40px);}
+section.visible{opacity:1; transform:translateY(0);}
+section:nth-child(even){background-color:var(--bg-color);}
+h2{font-family:var(--font-heading);font-size:2rem;margin-bottom:2rem;text-align:center;}
+.skills{display:flex;flex-direction:column;gap:2rem;}
+.skill-category{flex:1;}
+.skill-bar{position:relative;background:#eee;border-radius:20px;height:20px;margin-bottom:1rem;overflow:hidden;}
+.skill-bar-inner{height:100%;width:0;background:var(--accent-color);border-radius:20px;text-align:right;color:#fff;padding-right:0.5rem;line-height:20px;transition:width 2s;}
+.project-grid{display:grid;gap:2rem;grid-template-columns:1fr;}
+.project-card{position:relative;border:1px solid #eee;padding:1rem;border-radius:8px;overflow:hidden;background-color:var(--bg-color);transition:transform 0.3s, box-shadow 0.3s, background-color 0.3s;}
+.project-card:hover{transform: scale(1.05); box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+.project-card img{width:100%;height:auto;border-radius:5px;margin-bottom:1rem;display:block;cursor:pointer;}
+.project-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;border-radius:8px;text-align:center;padding:1rem;}
+.project-card:hover .project-overlay{opacity:1;}
+.contact form{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem;}
+.contact input,.contact textarea{padding:0.75rem;border:1px solid #ccc;border-radius:5px;font-family:var(--font-body);background-color:var(--bg-color);color:var(--text-color);transition:background 0.3s,color 0.3s;}
+.contact button{width:max-content;}
+.social-links a{display:inline-flex;align-items:center;margin-right:1rem;color:var(--text-color);transition:color 0.3s;}
+.social-links a:hover{color:var(--accent-color);}
+.footer{text-align:center;padding:2rem 0;border-top:1px solid #eee;transition:border-color 0.3s;}
+.back-to-top{position:fixed;bottom:40px;right:40px;background:var(--accent-color);color:#fff;padding:0.6rem 0.9rem;border-radius:50%;font-size:1.2rem;cursor:pointer;display:none;opacity:0.8;transition:opacity 0.3s;}
+.back-to-top:hover{opacity:1;background:#16a085;}
+.timeline{position:relative;margin-left:1rem;padding-left:1rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent-color);}
+.timeline-item{position:relative;margin-bottom:1rem;padding-left:1rem;}
+.timeline-item::before{content:'';position:absolute;left:-7px;top:0;width:14px;height:14px;background:var(--accent-color);border-radius:50%;}
+
+/* Lightbox modal */
+#lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:2000;}
+#lightbox img{max-width:90%;max-height:80%;border-radius:8px;box-shadow:0 0 20px rgba(0,0,0,0.5);cursor:pointer;}
+@media(min-width:768px){.skills{flex-direction:row;}.project-grid{grid-template-columns:repeat(3,1fr);}.nav-toggle{display:none;}}
+@media(max-width:767px){.nav-links{display:none;flex-direction:column;gap:1rem;position:absolute;top:100%;right:0;background:var(--bg-color);width:200px;padding:1rem;border:1px solid #eee;border-radius:5px;}.nav-links.show{display:flex;}.nav-toggle{display:block;}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo"><a href="#hero"><img src="logo.png" alt="Logo"></a></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div>
+    <button class="dark-toggle" id="dark-toggle">Dark Mode</button>
+    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+
+<section id="hero" class="hero">
+<div class="container hero-content">
+  <h1>
+    <img src="logo.png" alt="Profile Photo" style="height:50px;width:50px;border-radius:50%;margin-right:0.5rem;">
+    Hi, I'm Alish Siwakoti
+  </h1>
+  <p>I'm a <span id="typed-text"></span></p>
+  <button class="btn-primary" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+  <p style="margin-top:1rem;">
+    <a href="Alish_CV.pdf" class="btn-primary" target="_blank">View CV</a>
+    <a href="Alish_CV.pdf" class="btn-primary" download>Download CV</a>
+  </p>
+</div>
+</section>
+
+<section id="about" class="about container">
+<h2>About Me</h2>
+<p>I am a passionate full-stack developer based in Nepal with experience in building scalable web applications using Laravel, React, and modern web technologies.</p>
+<div class="timeline">
+  <div class="timeline-item"><strong>2020:</strong> Started freelance web development</div>
+  <div class="timeline-item"><strong>2021:</strong> Joined a tech company as Laravel developer</div>
+  <div class="timeline-item"><strong>2023:</strong> Built multiple React & Laravel projects</div>
+</div>
+</section>
+
+<section id="skills" class="skills container">
+<h2>Skills</h2>
+<div class="skill-category">
+<h3>Frontend</h3>
+<div class="skill-bar"><div class="skill-bar-inner" data-width="90%">HTML/CSS/JS</div></div>
+<div class="skill-bar"><div class="skill-bar-inner" data-width="85%">React.js</div></div>
+</div>
+<div class="skill-category">
+<h3>Backend</h3>
+<div class="skill-bar"><div class="skill-bar-inner" data-width="90%">Laravel/PHP</div></div>
+<div class="skill-bar"><div class="skill-bar-inner" data-width="80%">MySQL/PostgreSQL</div></div>
+</div>
+<div class="skill-category">
+<h3>Tools & Others</h3>
+<div class="skill-bar"><div class="skill-bar-inner" data-width="80%">Git/GitHub</div></div>
+<div class="skill-bar"><div class="skill-bar-inner" data-width="75%">VS Code, Postman</div></div>
+</div>
+</section>
+
+<section id="projects" class="projects container">
+<h2>Projects</h2>
+<div class="project-grid">
+  <div class="project-card">
+    <img src="project1.png" alt="Portfolio Screenshot">
+    <div class="project-overlay">Laravel + React<br>Portfolio Website</div>
+    <h3>Portfolio Website</h3>
+    <p>Responsive personal portfolio built with Laravel & React.</p>
+  </div>
+  <div class="project-card">
+    <img src="project2.png" alt="E-commerce Screenshot">
+    <div class="project-overlay">Laravel + JS<br>E-commerce App</div>
+    <h3>E-commerce App</h3>
+    <p>Full-stack e-commerce application with secure checkout.</p>
+  </div>
+  <div class="project-card">
+    <img src="project3.png" alt="Blog Platform Screenshot">
+    <div class="project-overlay">Laravel + React<br>Blog Platform</div>
+    <h3>Blog Platform</h3>
+    <p>Multi-user blog platform with authentication & admin panel.</p>
+  </div>
+</div>
+</section>
+
+<section id="contact" class="contact container">
+<h2>Contact Me</h2>
+<form id="contact-form">
+<label for="name">Name</label><input type="text" id="name" name="name" placeholder="Your Name" required>
+<label for="email">Email</label><input type="email" id="email" name="email" placeholder="Your Email" required>
+<label for="message">Message</label><textarea id="message" name="message" placeholder="Your Message" required></textarea>
+<button type="submit" class="btn-primary">Send Message</button>
+</form>
+<div class="social-links">
+  <a href="https://github.com/Larfleeze-code" target="_blank">GitHub</a>
+  <a href="https://www.linkedin.com/in/alish-siwakoti-12070b3a1?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn</a>
+  <a href="https://x.com/_alis_h" target="_blank">X</a>
+</div>
+</section>
+
+<footer class="footer container">
+<p>&copy; <span id="year"></span> Alish Siwakoti. All rights reserved.</p>
+</footer>
+<button class="back-to-top" id="back-to-top">&#8679;</button>
+
+<!-- Lightbox -->
+<div id="lightbox"><img src="" alt="Project Preview"></div>
+
+<script>
+// Typed text effect
+const typedText = document.getElementById('typed-text');
+const words = ["Full-Stack Developer","Laravel Expert","React Enthusiast"];
+let i = 0, j = 0, currentWord = "", isDeleting = false;
+function type(){
+    if(i>=words.length)i=0;
+    if(!isDeleting && j<=words[i].length){currentWord = words[i].substring(0,j); typedText.textContent=currentWord;j++;setTimeout(type,150);}
+    else if(isDeleting && j>=0){currentWord = words[i].substring(0,j); typedText.textContent=currentWord;j--;setTimeout(type,100);}
+    else{isDeleting=!isDeleting; if(!isDeleting)i++; setTimeout(type,500);}
+}
+type();
+
+// Animated skill bars on scroll
+const skillBars = document.querySelectorAll('.skill-bar-inner');
+function animateSkills(){
+  const trigger = window.innerHeight * 0.9;
+  skillBars.forEach(bar=>{
+    const top = bar.getBoundingClientRect().top;
+    if(top < trigger){bar.style.width=bar.dataset.width;}
+  });
+}
+window.addEventListener('scroll',animateSkills);
+window.addEventListener('load',animateSkills);
+
+// Scroll fade-in sections
+const sections = document.querySelectorAll('section');
+function revealSections(){
+  const trigger = window.innerHeight * 0.85;
+  sections.forEach(sec=>{
+    const top = sec.getBoundingClientRect().top;
+    if(top < trigger) sec.classList.add('visible');
+  });
+}
+window.addEventListener('scroll',revealSections);
+window.addEventListener('load',revealSections);
+
+// Smooth scroll nav links
+document.querySelectorAll('.nav-links a').forEach(link=>{
+  link.addEventListener('click', e=>{
+    e.preventDefault();
+    document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Update year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Back-to-top
+const backBtn=document.getElementById('back-to-top');
+window.addEventListener('scroll',()=>{ backBtn.style.display=window.scrollY>300?'block':'none'; });
+backBtn.addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});});
+
+// Mobile nav toggle
+const navToggle=document.querySelector('.nav-toggle');
+const navLinks=document.querySelector('.nav-links');
+navToggle.addEventListener('click',()=>{navLinks.classList.toggle('show');});
+
+// Dark mode toggle
+const darkToggle = document.getElementById('dark-toggle');
+darkToggle.addEventListener('click', () => { document.body.classList.toggle('dark'); });
+
+// Project lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+document.querySelectorAll('.project-card img').forEach(img=>{
+  img.addEventListener('click', ()=>{
+    lightbox.style.display='flex';
+    lightboxImg.src=img.src;
+  });
+});
+lightbox.addEventListener('click', ()=>{lightbox.style.display='none';});
+</script>
+</body>
+</html>
